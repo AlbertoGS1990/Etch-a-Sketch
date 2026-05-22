@@ -1,6 +1,6 @@
 const container = document.querySelector('#container');
 
-function renderGrid(lado){
+function renderGrid(lado=16){
     for(let i=0; i<lado; i++){
     const squareContainer = document.createElement('div');
     squareContainer.classList.add('square-container');
@@ -22,15 +22,21 @@ function getRandomColor(){
     return `rgb(${red}, ${green}, ${blue})`
 }
 
+function reset(lado = 16){
+    container.innerHTML = ''
+    renderGrid(lado)
+}
+
 document.querySelector('#size').addEventListener('click', ()=>{
     let lado = parseInt(prompt('Introduce el tamaño del lado de la cuadrícula'))
     if (lado > 100) lado = 100;
     else if (isNaN(lado)){
-         lado = 16;
+         reset()
     }
-    container.innerHTML = '';
-    renderGrid(parseInt(lado));
+    reset(lado)
 })
+
+document.querySelector('#reset').addEventListener('click', () => reset())
 
 container.addEventListener('mouseover', (e) => {
     if (e.target.classList.contains('square')) {
